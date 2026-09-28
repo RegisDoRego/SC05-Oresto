@@ -1,0 +1,8 @@
+node_modules/
+pg-data/
+redis-data/
+.vscode/
+
+.env
+.DS_Store
+seeding.sql
