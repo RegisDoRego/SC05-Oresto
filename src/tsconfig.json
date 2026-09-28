@@ -2,7 +2,8 @@
   "ts-node": {
     "transpileOnly": true,
     "files": true,
-    "compilerOptions": {}
+    "compilerOptions": {},
+    "types": "node"
   },
   "compilerOptions": {
     "target": "es6",

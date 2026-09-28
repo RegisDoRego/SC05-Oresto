@@ -1,5 +1,5 @@
 import { restoDB } from "../..";
-import { Manager, Restaurant } from "../types";
+import { Manager, Restaurant, City, Style } from "../types";
 
 const resolver = {
   manager: (parent: Restaurant): Promise<Manager | null> => {

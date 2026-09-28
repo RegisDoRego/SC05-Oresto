@@ -1,0 +1,6 @@
+type City {
+  id: Int!
+  name: String!
+  postal_code: Postcode!
+  geopos: Position!
+}

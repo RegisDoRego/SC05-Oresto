@@ -1,0 +1,4 @@
+type Postcode {
+  id: Int!
+  postal_code: String!
+}

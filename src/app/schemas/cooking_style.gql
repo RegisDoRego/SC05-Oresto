@@ -1,0 +1,4 @@
+type CookingStyle {
+  id: Int!
+  label: String!
+}

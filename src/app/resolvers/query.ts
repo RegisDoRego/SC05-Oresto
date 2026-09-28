@@ -1,5 +1,5 @@
 import { restoDB } from "../..";
-import { Manager, QueryArgs, Restaurant } from "../types";
+import { Manager, QueryArgs, Restaurant, City, CookingStyle } from "../types";
 
 const resolver = {
   managers: (): Promise<Manager[]> => {
@@ -17,6 +17,22 @@ const resolver = {
   restaurant: (_: undefined, { id }: QueryArgs) => {
     const restaurant = restoDB.restaurant.findByPk(id);
     return restaurant;
+  },
+  cities: (): Promise<City[]> => {
+    const cities = restoDB.city.findAll();
+    return cities;
+  },
+  city: (_: undefined, { id }: QueryArgs) => {
+    const city = restoDB.city.findByPk(id);
+    return city;
+  },
+  cookingStyles: (): Promise<CookingStyle[]> => {
+    const styles = restoDB.cookingStyle.findAll();
+    return styles;
+  },
+  cookingStyle: (_: undefined, { id }: QueryArgs) => {
+    const style = restoDB.cookingStyle.findByPk(id);
+    return style;
   },
 };
 
