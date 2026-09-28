@@ -1,0 +1,6 @@
+type Query {
+  managers: [Manager!]!
+  manager(id: Int!): Manager!
+  restaurants: [Restaurant!]!
+  restaurant(id: Int!): Restaurant!
+}

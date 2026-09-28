@@ -1,0 +1,7 @@
+type Restaurant {
+  id: Int!
+  name: String!
+  description: String!
+  terrace: Boolean!
+  manager: Manager!
+}

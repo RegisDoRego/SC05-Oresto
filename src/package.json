@@ -1,0 +1,36 @@
+{
+  "name": "sc05-oresto-benoitoclock",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "DEBUG=app:* nodemon index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "@faker-js/faker": "^9.9.0",
+    "@types/debug": "^4.1.12",
+    "@types/pg": "^8.15.5",
+    "eslint": "^9.33.0",
+    "globals": "^16.3.0",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.39.1"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.1",
+    "debug": "^4.4.3",
+    "dotenv": "^18.0.4",
+    "graphql": "^16.14.2",
+    "pg": "^8.23.0"
+  },
+  "nodemonConfig": {
+    "ext": "js,mjs,cjs,json,gql"
+  }
+}
