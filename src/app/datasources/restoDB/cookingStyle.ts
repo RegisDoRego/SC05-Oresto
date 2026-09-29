@@ -1,6 +1,5 @@
 import CoreDatamapper from "./coreDataMapper";
 import { DBConfig, CookingStyle as ICookingStyle } from "../../types";
-import DataLoader from "dataloader";
 
 class CookingStyle extends CoreDatamapper<ICookingStyle> {
   tableName = "cooking_style";

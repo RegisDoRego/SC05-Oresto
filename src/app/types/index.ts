@@ -56,3 +56,23 @@ export interface DatabaseClient {
 export interface DBConfig {
   client?: DatabaseClient;
 }
+
+export interface MutationArgs {
+  id: number;
+  restaurantId: number;
+  cookingStyleId: number;
+  data: City | Restaurant | CookingStyle | Manager;
+}
+
+export interface WeatherCodes {
+  [code: string]: string;
+}
+
+export interface DayForecast {
+  time: string;
+  values: {
+    temperatureAvg: number;
+    precipitationProbabilityAvg: number;
+    weatherCodeMax: number;
+  };
+}

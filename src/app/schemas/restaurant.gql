@@ -4,4 +4,8 @@ type Restaurant {
   description: String!
   terrace: Boolean!
   manager: Manager!
+  city: City!
+  cookingStyles: [CookingStyle!]!
+  created_at: DateTime!
+  updated_at: DateTime!
 }

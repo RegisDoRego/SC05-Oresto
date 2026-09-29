@@ -1,0 +1,22 @@
+type City {
+  id: Int!
+  name: String!
+  postal_code: FrenchPostalCode!
+  geopos: Geopos!
+  restaurants: [Restaurant!]!
+  forecasts: [ForeCast!]!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+type Geopos {
+  x: Float!
+  y: Float!
+}
+
+type ForeCast {
+  time: String!
+  temperature: Float!
+  precipitationProbability: Float!
+  weather: String!
+}

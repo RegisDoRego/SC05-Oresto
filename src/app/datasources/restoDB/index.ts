@@ -1,9 +1,9 @@
 import City from "./city";
 import Restaurant from "./restaurant";
 import Manager from "./manager";
-import CookingStyle from "./cookingStyle";
 import client from "./db/pg";
 import { DBConfig } from "../../types";
+import CookingStyle from "./cookingStyle";
 
 class RestoDB {
   city;

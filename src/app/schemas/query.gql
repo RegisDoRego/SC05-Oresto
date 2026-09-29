@@ -3,4 +3,8 @@ type Query {
   manager(id: Int!): Manager!
   restaurants: [Restaurant!]!
   restaurant(id: Int!): Restaurant!
+  cities: [City!]!
+  city(id: Int!): City!
+  cookingStyles: [CookingStyle!]!
+  cookingStyle(id: Int!): CookingStyle!
 }

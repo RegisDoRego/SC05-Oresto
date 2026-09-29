@@ -1,0 +1,7 @@
+type Mutation {
+  createManager(data: CreateManager!): Manager!
+  updateManager(id: Int!, data: UpdateManager!): Manager!
+  deleteManager(id: Int!): Boolean
+
+  createCookingStyle(data: CreateCookingStyle!): CookingStyle!
+}

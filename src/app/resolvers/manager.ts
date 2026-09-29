@@ -1,4 +1,4 @@
-import { restoDB } from "../..";
+import { restoDB } from "../../index";
 import { Manager, Restaurant } from "../types";
 
 const resolver = {

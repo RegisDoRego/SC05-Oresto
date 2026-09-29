@@ -1,0 +1,9 @@
+type CookingStyle {
+  id: Int!
+  label: String!
+  restaurants: [Restaurant!]!
+}
+
+input CreateCookingStyle {
+  label: String!
+}

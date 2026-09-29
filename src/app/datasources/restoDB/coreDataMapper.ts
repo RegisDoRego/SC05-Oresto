@@ -27,6 +27,24 @@ abstract class CoreDatamapper<T> {
     const result = await this.client.query(preparedQuery);
     return result.rows[0] || null;
   }
+
+  async create(data: object): Promise<T | null> {
+    const keys = Object.keys(data);
+    const values = Object.values(data);
+    keys.forEach((key, index) => {
+      if (key === "geopos") {
+        values[index] = `(${values[index].x},${values[index].y})`;
+      }
+    });
+    const placeholders = keys.map((_, index) => `$${index + 1}`);
+    const preparedQuery = {
+      text: `INSERT INTO "${this.tableName}" (${keys}) VALUES (${placeholders}) RETURNING *`,
+      values,
+    };
+    const result = await this.client.query(preparedQuery);
+    console.log(result.rows[0]);
+    return result.rows[0] || null;
+  }
 }
 
 export default CoreDatamapper;

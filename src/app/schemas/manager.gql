@@ -1,8 +1,23 @@
 type Manager {
   id: Int!
-  email: String!
+  email: EmailAddress!
+  firstname: String!
+  lastname: String!
+  restaurants: [Restaurant!]!
+  created_at: DateTime!
+  updated_at: DateTime!
+}
+
+input CreateManager {
+  email: EmailAddress!
   firstname: String!
   lastname: String!
   password: String!
-  restaurants: [Restaurant!]!
+}
+
+input UpdateManager {
+  email: EmailAddress
+  firstname: String
+  lastname: String
+  password: String
 }

@@ -5,7 +5,7 @@ import debug from "debug";
 import { fakerFR as faker } from "@faker-js/faker";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "url";
+import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -61,7 +61,7 @@ async function insertManagers(managers) {
       '${manager.lastname}',
       '${manager.email}',
       '${manager.password}'
-    )`,
+    )`
   );
 
   const queryStr = /* sql */ `
@@ -194,11 +194,11 @@ function generateRestaurantHasCS(restaurantIds, cookingStyleIds) {
       const cookingStyles = [];
       for (let i = 0; i < nbRestaurantCookingStyle; i += 1) {
         const randomCookingStyleIndex = faker.number.int(
-          cookingStyleIdsFree.length - 1,
+          cookingStyleIdsFree.length - 1
         );
         const cookingStyleId = cookingStyleIdsFree.splice(
           randomCookingStyleIndex,
-          1,
+          1
         )[0];
 
         cookingStyles.push({
@@ -217,7 +217,7 @@ async function insertRestaurantHasCS(restaurantHasCookingStyles) {
     restaurantHasCookingStyle => `(
              ${restaurantHasCookingStyle.cookingStyleId},
              ${restaurantHasCookingStyle.restaurantId}
-         )`,
+         )`
   );
 
   const queryStr = /* sql */ `
@@ -261,7 +261,7 @@ async function insertRestaurantHasCS(restaurantHasCookingStyles) {
   const restaurants = await generateRestaurant(
     NB_RESTAURANTS,
     managers.map((m, i) => i + 1),
-    cities.map((c, i) => i + 1),
+    cities.map((c, i) => i + 1)
   );
   await insertRestaurant(restaurants);
   logger(`${restaurants.length} restaurants queries saved`);
@@ -272,10 +272,10 @@ async function insertRestaurantHasCS(restaurantHasCookingStyles) {
    */
   const restaurantHasCookingStyles = generateRestaurantHasCS(
     restaurants.map((r, i) => i + 1),
-    cookingStyles.map((cs, i) => i + 1),
+    cookingStyles.map((cs, i) => i + 1)
   );
   await insertRestaurantHasCS(restaurantHasCookingStyles);
   logger(
-    `${restaurantHasCookingStyles.length} restaurant <> cooking style association queries saved`,
+    `${restaurantHasCookingStyles.length} restaurant <> cooking style association queries saved`
   );
 })();
