@@ -1,10 +1,33 @@
 type Query {
-  managers: [Manager!]!
+  managers(first: Int offset: Int orderBy: CriterionOrder): [Manager!]!
   manager(id: Int!): Manager!
-  restaurants: [Restaurant!]!
+  restaurants(first: Int offset: Int orderBy: CriterionOrder): [Restaurant!]!
   restaurant(id: Int!): Restaurant!
-  cities: [City!]!
+  cities(first: Int offset: Int orderBy: CriterionOrder): [City!]!
   city(id: Int!): City!
   cookingStyles: [CookingStyle!]!
   cookingStyle(id: Int!): CookingStyle!
+}
+
+input RestaurantOrder { 
+  name: SortingOrder
+}
+
+input ManagerOrder { 
+  name: SortingOrder
+}
+
+input CityOrder { 
+  name: SortingOrder
+}
+
+enum CriterionOrder {
+  RestaurantOrder
+  ManagerOrder
+  CityOrder
+}
+
+enum SortingOrder {
+  ASC
+  DESC
 }

@@ -76,3 +76,10 @@ export interface DayForecast {
     weatherCodeMax: number;
   };
 }
+
+export interface Pagination {
+  first: number;
+  offset: number;
+  orderBy: City | Restaurant | Manager;
+  direction: string
+}
