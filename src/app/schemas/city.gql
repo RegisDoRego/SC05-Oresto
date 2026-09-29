@@ -20,3 +20,24 @@ type ForeCast {
   precipitationProbability: Float!
   weather: String!
 }
+
+input CreateCity {
+  name: String!
+  postal_code: FrenchPostalCode!
+  geopos: Geopos!
+  restaurants: [Restaurant!]!
+  forecasts: [ForeCast!]!
+}
+
+input UpdateCity {
+  name: String
+  postal_code: FrenchPostalCode
+  geopos: Geopos
+  restaurants: [Restaurant!]
+  forecasts: [ForeCast!]
+}
+
+input Geopos {
+  x: Float!
+  y: Float!
+}

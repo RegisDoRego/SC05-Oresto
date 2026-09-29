@@ -3,5 +3,15 @@ type Mutation {
   updateManager(id: Int!, data: UpdateManager!): Manager!
   deleteManager(id: Int!): Boolean
 
+  createCity(data: CreateCity!): CreateCity!
+  updateCity(id: Int!, data: UpdateCity!): City!
+  deleteCity(id: Int!): Boolean
+
+  CreateRestaurant(data: CreateRestaurant!): Restaurant!
+  updateRestaurant(id: Int!, data: UpdateRestaurant!): Restaurant!
+  deleteRestaurant(id: Int!): Boolean
+
   createCookingStyle(data: CreateCookingStyle!): CookingStyle!
+  updateCookingStyle(id: Int!, data: UpdateCookingStyle!): CookingStyle!
+  deleteCookingStyle(id: Int!): Boolean
 }

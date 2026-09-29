@@ -7,3 +7,7 @@ type CookingStyle {
 input CreateCookingStyle {
   label: String!
 }
+
+input UpdateCookingStyle {
+  label: String
+}

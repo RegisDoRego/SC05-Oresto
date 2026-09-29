@@ -9,3 +9,21 @@ type Restaurant {
   created_at: DateTime!
   updated_at: DateTime!
 }
+
+input CreateRestaurant {
+  name: String!
+  description: String!
+  terrace: Boolean!
+  manager: Manager!
+  city: City!
+  cookingStyles: [CookingStyle!]!
+}
+
+input UpdateRestaurant {
+  name: String
+  description: String
+  terrace: Boolean
+  manager: Manager
+  city: City
+  cookingStyles: [CookingStyle!]
+}

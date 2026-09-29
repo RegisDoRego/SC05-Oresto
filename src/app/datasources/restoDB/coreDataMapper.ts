@@ -45,6 +45,31 @@ abstract class CoreDatamapper<T> {
     console.log(result.rows[0]);
     return result.rows[0] || null;
   }
+
+  async update(id: number, data: object): Promise<T | null> {
+    const keys = Object.keys(data);
+    const values = Object.values(data);
+    keys.forEach((key, index) => {
+      if (key === "geopos") {
+        values[index] = `(${values[index].x},${values[index].y})`;
+      }
+    });
+    const placeholders = keys.map((_, index) => `$${index + 1}`);
+    const preparedQuery = {
+      text: `UPDATE "${this.tableName}" (${keys}) VALUES (${placeholders}) WHERE id = $1 RETURNING *`,
+      values
+    };
+    const result = await this.client.query(preparedQuery);
+    console.log(result.rows[0]);
+    return result.rows[0] || null;
+  }
+
+  async delete(id: number) {
+    const preparedQuery = {
+      text: `DELETE FROM "${this.tableName}" WHERE id = $1`,
+      values: [id],
+    };
+  }
 }
 
 export default CoreDatamapper;
