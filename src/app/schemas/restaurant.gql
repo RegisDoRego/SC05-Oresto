@@ -14,16 +14,14 @@ input CreateRestaurant {
   name: String!
   description: String!
   terrace: Boolean!
-  manager: Manager!
-  city: City!
-  cookingStyles: [CookingStyle!]!
+  manager_id: Int!
+  city_id: Int!
 }
 
 input UpdateRestaurant {
   name: String
   description: String
   terrace: Boolean
-  manager: Manager
-  city: City
-  cookingStyles: [CookingStyle!]
+  manager_id: Int
+  city_id: Int
 }

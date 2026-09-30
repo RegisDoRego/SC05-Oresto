@@ -25,16 +25,12 @@ input CreateCity {
   name: String!
   postal_code: FrenchPostalCode!
   geopos: Geopos!
-  restaurants: [Restaurant!]!
-  forecasts: [ForeCast!]!
 }
 
 input UpdateCity {
   name: String
   postal_code: FrenchPostalCode
   geopos: Geopos
-  restaurants: [Restaurant!]
-  forecasts: [ForeCast!]
 }
 
 input Geopos {

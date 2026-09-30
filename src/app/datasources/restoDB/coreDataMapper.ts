@@ -54,11 +54,15 @@ abstract class CoreDatamapper<T> {
         values[index] = `(${values[index].x},${values[index].y})`;
       }
     });
-    const placeholders = keys.map((_, index) => `$${index + 1}`);
+    const setClause = keys
+      .map(key, index) => `"${key}"="$${index +1}`")
+      .join(", ");
     const preparedQuery = {
-      text: `UPDATE "${this.tableName}" (${keys}) VALUES (${placeholders}) WHERE id = $1 RETURNING *`,
-      values
-    };
+      text: `UPDATE ${this.tableName} SET ${setClause} WHERE id=$${
+        keys.length +1
+      } RETURNING *`,
+      values: [...values, id],
+    }
     const result = await this.client.query(preparedQuery);
     console.log(result.rows[0]);
     return result.rows[0] || null;
@@ -69,6 +73,8 @@ abstract class CoreDatamapper<T> {
       text: `DELETE FROM "${this.tableName}" WHERE id = $1`,
       values: [id],
     };
+    const result = await this.client.query(preparedQuery);
+    return !!result.rowCount;
   }
 }
 
