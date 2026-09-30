@@ -1,4 +1,6 @@
 import { Pool, QueryResult } from "pg";
+import RestoDB from "../datasources/restoDB";
+import WeatherAPI from "../datasources/weatherAPI";
 
 export interface Manager {
   id: number;
@@ -81,5 +83,12 @@ export interface DayForecast {
     temperatureAvg: number;
     precipitationProbabilityAvg: number;
     weatherCodeMax: number;
+  };
+}
+
+export interface ContextValue {
+  dataSources: {
+    restoDB: RestoDB;
+    weatherAPI: WeatherAPI;
   };
 }

@@ -1,84 +1,114 @@
-import { restoDB } from "../../index";
 import {
   City,
   Restaurant,
   CookingStyle,
   Manager,
   MutationArgs,
+  ContextValue,
 } from "../types";
 
 const resolver = {
   createManager: (
     _: undefined,
     { data }: MutationArgs,
+    { dataSources }: ContextValue,
   ): Promise<Manager | null> => {
-    const newManager = restoDB.manager.create(data);
+    const newManager = dataSources.restoDB.manager.create(data);
     return newManager;
   },
   updateManager: (
     _: undefined,
     { id, data }: MutationArgs,
+    { dataSources }: ContextValue,
   ): Promise<Manager> => {
-    const updatedManager = restoDB.manager.update(id, data);
+    const updatedManager = dataSources.restoDB.manager.update(id, data);
     return updatedManager;
   },
 
-  deleteManager: (_: undefined, { id }: MutationArgs): Promise<Boolean> => {
-    const isDeleted = restoDB.manager.delete(id);
+  deleteManager: (
+    _: undefined,
+    { id }: MutationArgs,
+    { dataSources }: ContextValue,
+  ): Promise<boolean> => {
+    const isDeleted = dataSources.restoDB.manager.delete(id);
     return isDeleted;
   },
 
-  createCity: (_: undefined, { data }: MutationArgs): Promise<City | null> => {
-    const newCity = restoDB.city.create(data);
+  createCity: (
+    _: undefined,
+    { data }: MutationArgs,
+    { dataSources }: ContextValue,
+  ): Promise<City | null> => {
+    const newCity = dataSources.restoDB.city.create(data);
     return newCity;
   },
-  updateCity: (_: undefined, { id, data }: MutationArgs): Promise<City> => {
-    const updatedCity = restoDB.city.update(id, data);
+  updateCity: (
+    _: undefined,
+    { id, data }: MutationArgs,
+    { dataSources }: ContextValue,
+  ): Promise<City> => {
+    const updatedCity = dataSources.restoDB.city.update(id, data);
     return updatedCity;
   },
-  deleteCity: (_: undefined, { id }: MutationArgs): Promise<Boolean> => {
-    const isDeleted = restoDB.city.delete(id);
+  deleteCity: (
+    _: undefined,
+    { id }: MutationArgs,
+    { dataSources }: ContextValue,
+  ): Promise<boolean> => {
+    const isDeleted = dataSources.restoDB.city.delete(id);
     return isDeleted;
   },
 
   createRestaurant: (
     _: undefined,
     { data }: MutationArgs,
+    { dataSources }: ContextValue,
   ): Promise<Restaurant | null> => {
-    const newRestaurant = restoDB.restaurant.create(data);
+    const newRestaurant = dataSources.restoDB.restaurant.create(data);
     return newRestaurant;
   },
   updateRestaurant: (
     _: undefined,
     { id, data }: MutationArgs,
+    { dataSources }: ContextValue,
   ): Promise<Restaurant> => {
-    const updatedRestaurant = restoDB.restaurant.update(id, data);
+    const updatedRestaurant = dataSources.restoDB.restaurant.update(id, data);
     return updatedRestaurant;
   },
-  deleteRestaurant: (_: undefined, { id }: MutationArgs): Promise<Boolean> => {
-    const isDeleted = restoDB.restaurant.delete(id);
+  deleteRestaurant: (
+    _: undefined,
+    { id }: MutationArgs,
+    { dataSources }: ContextValue,
+  ): Promise<boolean> => {
+    const isDeleted = dataSources.restoDB.restaurant.delete(id);
     return isDeleted;
   },
 
   createCookingStyle: (
     _: undefined,
     { data }: MutationArgs,
+    { dataSources }: ContextValue,
   ): Promise<CookingStyle | null> => {
-    const newCookingStyle = restoDB.cookingStyle.create(data);
+    const newCookingStyle = dataSources.restoDB.cookingStyle.create(data);
     return newCookingStyle;
   },
   updateCookingStyle: (
     _: undefined,
     { id, data }: MutationArgs,
+    { dataSources }: ContextValue,
   ): Promise<CookingStyle> => {
-    const updatedCookingStyle = restoDB.cookingStyle.update(id, data);
+    const updatedCookingStyle = dataSources.restoDB.cookingStyle.update(
+      id,
+      data,
+    );
     return updatedCookingStyle;
   },
   deleteCookingStyle: (
     _: undefined,
     { id }: MutationArgs,
-  ): Promise<Boolean> => {
-    const isDeleted = restoDB.cookingStyle.delete(id);
+    { dataSources }: ContextValue,
+  ): Promise<boolean> => {
+    const isDeleted = dataSources.restoDB.cookingStyle.delete(id);
     return isDeleted;
   },
 };

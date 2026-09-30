@@ -20,7 +20,12 @@ startStandaloneServer(server, {
   listen: {
     port: PORT,
   },
+  context: async () => {
+    return {
+      dataSources: {
+        restoDB: new RestoDB({}),
+        weatherAPI: new WeatherAPI(),
+      },
+    };
+  },
 }).then(({ url }) => logger(`🚀 Server ready at ${url}`));
-
-export const restoDB = new RestoDB({});
-export const weatherAPI = new WeatherAPI();

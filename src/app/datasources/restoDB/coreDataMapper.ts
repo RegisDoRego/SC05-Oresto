@@ -18,7 +18,9 @@ abstract class CoreDatamapper<T> {
     const { limit, offset, orderBy, direction } =
       this.preparePaginationParams(pagination);
     const preparedQuery = {
-      text: `SELECT * FROM "${this.tableName}" ORDER BY "${orderBy}" ${direction} LIMIT $1 OFFSET $2`,
+      text: `SELECT * FROM "${this.tableName}"
+             ORDER BY "${orderBy}" ${direction}
+             LIMIT $1 OFFSET $2`,
       values: [limit, offset],
     };
     const result = await this.client.query(preparedQuery);

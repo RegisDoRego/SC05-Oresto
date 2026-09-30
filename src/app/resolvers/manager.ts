@@ -1,12 +1,15 @@
-import { restoDB } from "../../index";
-import { QueryArgs, Manager, Restaurant } from "../types";
+import { ContextValue, QueryArgs, Manager, Restaurant } from "../types";
 
 const resolver = {
   restaurants: (
     parent: Manager,
-    { pagination }: QueryArgs
+    { pagination }: QueryArgs,
+    { dataSources }: ContextValue,
   ): Promise<Restaurant[]> => {
-    const restaurants = restoDB.restaurant.findByManager(parent.id, pagination);
+    const restaurants = dataSources.restoDB.restaurant.findByManager(
+      parent.id,
+      pagination,
+    );
     return restaurants;
   },
 };

@@ -1,17 +1,36 @@
-import { restoDB } from "../../index";
-import { Restaurant, Manager, City, CookingStyle } from "../types";
+import {
+  Restaurant,
+  Manager,
+  City,
+  CookingStyle,
+  ContextValue,
+} from "../types";
 
 const resolver = {
-  manager: (parent: Restaurant): Promise<Manager | null> => {
-    const manager = restoDB.manager.findByPk(parent.manager_id);
+  manager: (
+    parent: Restaurant,
+    _: undefined,
+    { dataSources }: ContextValue,
+  ): Promise<Manager | null> => {
+    const manager = dataSources.restoDB.manager.findByPk(parent.manager_id);
     return manager;
   },
-  city: (parent: Restaurant): Promise<City | null> => {
-    const city = restoDB.city.findByPk(parent.city_id);
+  city: (
+    parent: Restaurant,
+    _: undefined,
+    { dataSources }: ContextValue,
+  ): Promise<City | null> => {
+    const city = dataSources.restoDB.city.findByPk(parent.city_id);
     return city;
   },
-  cookingStyles: (parent: Restaurant): Promise<CookingStyle[]> => {
-    const cookingStyles = restoDB.cookingStyle.findByRestaurant(parent.id);
+  cookingStyles: (
+    parent: Restaurant,
+    _: undefined,
+    { dataSources }: ContextValue,
+  ): Promise<CookingStyle[] | null> => {
+    const cookingStyles = dataSources.restoDB.cookingStyle.findByRestaurant(
+      parent.id,
+    );
     return cookingStyles;
   },
 };

@@ -1,16 +1,29 @@
-import { restoDB, weatherAPI } from "../../index";
-import { QueryArgs, City, Restaurant, DayForecast } from "../types";
+import {
+  ContextValue,
+  QueryArgs,
+  City,
+  Restaurant,
+  DayForecast,
+} from "../types";
 
 const resolver = {
   restaurants: (
     parent: City,
-    { pagination }: QueryArgs
+    { pagination }: QueryArgs,
+    { dataSources }: ContextValue,
   ): Promise<Restaurant[]> => {
-    const restaurants = restoDB.restaurant.findByCity(parent.id, pagination);
+    const restaurants = dataSources.restoDB.restaurant.findByCity(
+      parent.id,
+      pagination,
+    );
     return restaurants;
   },
-  forecasts: (parent: City): Promise<DayForecast[]> => {
-    return weatherAPI.getForecasts(parent.geopos);
+  forecasts: (
+    parent: City,
+    _: undefined,
+    { dataSources }: ContextValue,
+  ): Promise<DayForecast[]> => {
+    return dataSources.weatherAPI.getForecasts(parent.geopos);
   },
 };
 
