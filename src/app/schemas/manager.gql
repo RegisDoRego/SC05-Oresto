@@ -3,7 +3,8 @@ type Manager {
   email: EmailAddress!
   firstname: String!
   lastname: String!
-  restaurants: [Restaurant!]!
+  password: String!
+  restaurants(pagination: PaginationInput): [Restaurant!]!
   created_at: DateTime!
   updated_at: DateTime!
 }

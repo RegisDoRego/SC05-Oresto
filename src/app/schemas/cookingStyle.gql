@@ -1,9 +1,13 @@
 type CookingStyle {
   id: Int!
   label: String!
-  restaurants: [Restaurant!]!
+  restaurants(pagination: PaginationInput): [Restaurant!]!
 }
 
 input CreateCookingStyle {
+  label: String!
+}
+
+input UpdateCookingStyle {
   label: String!
 }

@@ -1,9 +1,12 @@
 import { restoDB, weatherAPI } from "../../index";
-import { City, DayForecast, Restaurant } from "../types";
+import { QueryArgs, City, Restaurant, DayForecast } from "../types";
 
 const resolver = {
-  restaurants: (parent: City): Promise<Restaurant[]> => {
-    const restaurants = restoDB.restaurant.findByCity(parent.id);
+  restaurants: (
+    parent: City,
+    { pagination }: QueryArgs
+  ): Promise<Restaurant[]> => {
+    const restaurants = restoDB.restaurant.findByCity(parent.id, pagination);
     return restaurants;
   },
   forecasts: (parent: City): Promise<DayForecast[]> => {

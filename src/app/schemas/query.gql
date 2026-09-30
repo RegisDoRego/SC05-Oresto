@@ -1,10 +1,31 @@
 type Query {
-  managers: [Manager!]!
+  managers(pagination: PaginationInput): [Manager!]!
   manager(id: Int!): Manager!
-  restaurants: [Restaurant!]!
+  restaurants(pagination: PaginationInput): [Restaurant!]!
   restaurant(id: Int!): Restaurant!
-  cities: [City!]!
+  cities(pagination: PaginationInput): [City!]!
   city(id: Int!): City!
-  cookingStyles: [CookingStyle!]!
+  cookingStyles(pagination: PaginationInput): [CookingStyle!]!
   cookingStyle(id: Int!): CookingStyle!
+}
+
+input PaginationInput {
+  limit: Int
+  offset: Int
+  orderBy: SortableField
+  direction: SortableDirection
+}
+
+enum SortableField {
+  name
+  postal_code
+  label
+  email
+  firstname
+  lastname
+}
+
+enum SortableDirection {
+  ASC
+  DESC
 }

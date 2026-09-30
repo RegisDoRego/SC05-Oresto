@@ -1,8 +1,8 @@
 import { RESTDataSource } from "@apollo/datasource-rest";
-import weatherCodeJson from "./weatherCodes.json";
 import { DayForecast, WeatherCodes } from "../../types";
+import weatherCodesJson from "./weatherCodes.json";
 
-const weatherCodes: WeatherCodes = weatherCodeJson;
+const weatherCodes: WeatherCodes = weatherCodesJson;
 
 class WeatherAPI extends RESTDataSource {
   override baseURL = "https://api.tomorrow.io/v4/weather/";

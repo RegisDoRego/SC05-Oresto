@@ -1,4 +1,3 @@
-import RestoDB from "../datasources/restoDB";
 import { Pool, QueryResult } from "pg";
 
 export interface Manager {
@@ -46,6 +45,21 @@ export interface CookingStyle {
 
 export interface QueryArgs {
   id: number;
+  pagination: Pagination;
+}
+
+export interface Pagination {
+  limit: number;
+  offset: number;
+  orderBy: string;
+  direction: string;
+}
+
+export interface MutationArgs {
+  id: number;
+  restaurantId: number;
+  cookingStyleId: number;
+  data: City | Restaurant | CookingStyle | Manager;
 }
 
 export interface DatabaseClient {
@@ -55,13 +69,6 @@ export interface DatabaseClient {
 
 export interface DBConfig {
   client?: DatabaseClient;
-}
-
-export interface MutationArgs {
-  id: number;
-  restaurantId: number;
-  cookingStyleId: number;
-  data: City | Restaurant | CookingStyle | Manager;
 }
 
 export interface WeatherCodes {

@@ -3,8 +3,8 @@ type City {
   name: String!
   postal_code: FrenchPostalCode!
   geopos: Geopos!
-  restaurants: [Restaurant!]!
-  forecasts: [ForeCast!]!
+  restaurants(pagination: PaginationInput): [Restaurant!]!
+  forecasts: [Forecast!]!
   created_at: DateTime!
   updated_at: DateTime!
 }
@@ -14,9 +14,26 @@ type Geopos {
   y: Float!
 }
 
-type ForeCast {
+type Forecast {
   time: String!
   temperature: Float!
   precipitationProbability: Float!
   weather: String!
+}
+
+input CreateCity {
+  name: String!
+  postal_code: FrenchPostalCode!
+  geopos: GeoposInput!
+}
+
+input UpdateCity {
+  name: String
+  postal_code: FrenchPostalCode
+  geopos: GeoposInput
+}
+
+input GeoposInput {
+  x: Float!
+  y: Float!
 }

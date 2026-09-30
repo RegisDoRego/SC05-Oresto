@@ -1,8 +1,9 @@
 import CoreDatamapper from "./coreDataMapper";
-import { DBConfig, CookingStyle as ICookingStyle } from "../../types";
+import { CookingStyle as ICookingStyle } from "../../types";
 
 class CookingStyle extends CoreDatamapper<ICookingStyle> {
   tableName = "cooking_style";
+  defaultOrderBy = "label";
 
   async findByRestaurant(restaurant_id: number) {
     const preparedQuery = {

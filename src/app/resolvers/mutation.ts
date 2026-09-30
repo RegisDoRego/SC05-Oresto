@@ -1,5 +1,11 @@
 import { restoDB } from "../../index";
-import { Manager, MutationArgs } from "../types";
+import {
+  City,
+  Restaurant,
+  CookingStyle,
+  Manager,
+  MutationArgs,
+} from "../types";
 
 const resolver = {
   createManager: (
@@ -12,21 +18,68 @@ const resolver = {
   updateManager: (
     _: undefined,
     { id, data }: MutationArgs,
-  ): Promise<Manager | null> => {
+  ): Promise<Manager> => {
     const updatedManager = restoDB.manager.update(id, data);
     return updatedManager;
   },
+
   deleteManager: (_: undefined, { id }: MutationArgs): Promise<Boolean> => {
     const isDeleted = restoDB.manager.delete(id);
+    return isDeleted;
+  },
+
+  createCity: (_: undefined, { data }: MutationArgs): Promise<City | null> => {
+    const newCity = restoDB.city.create(data);
+    return newCity;
+  },
+  updateCity: (_: undefined, { id, data }: MutationArgs): Promise<City> => {
+    const updatedCity = restoDB.city.update(id, data);
+    return updatedCity;
+  },
+  deleteCity: (_: undefined, { id }: MutationArgs): Promise<Boolean> => {
+    const isDeleted = restoDB.city.delete(id);
+    return isDeleted;
+  },
+
+  createRestaurant: (
+    _: undefined,
+    { data }: MutationArgs,
+  ): Promise<Restaurant | null> => {
+    const newRestaurant = restoDB.restaurant.create(data);
+    return newRestaurant;
+  },
+  updateRestaurant: (
+    _: undefined,
+    { id, data }: MutationArgs,
+  ): Promise<Restaurant> => {
+    const updatedRestaurant = restoDB.restaurant.update(id, data);
+    return updatedRestaurant;
+  },
+  deleteRestaurant: (_: undefined, { id }: MutationArgs): Promise<Boolean> => {
+    const isDeleted = restoDB.restaurant.delete(id);
     return isDeleted;
   },
 
   createCookingStyle: (
     _: undefined,
     { data }: MutationArgs,
-  ): Promise<Manager | null> => {
+  ): Promise<CookingStyle | null> => {
     const newCookingStyle = restoDB.cookingStyle.create(data);
     return newCookingStyle;
+  },
+  updateCookingStyle: (
+    _: undefined,
+    { id, data }: MutationArgs,
+  ): Promise<CookingStyle> => {
+    const updatedCookingStyle = restoDB.cookingStyle.update(id, data);
+    return updatedCookingStyle;
+  },
+  deleteCookingStyle: (
+    _: undefined,
+    { id }: MutationArgs,
+  ): Promise<Boolean> => {
+    const isDeleted = restoDB.cookingStyle.delete(id);
+    return isDeleted;
   },
 };
 

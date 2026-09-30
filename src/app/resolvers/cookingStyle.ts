@@ -1,9 +1,15 @@
 import { restoDB } from "../../index";
-import { CookingStyle, Restaurant } from "../types";
+import { QueryArgs, CookingStyle, Restaurant } from "../types";
 
 const resolver = {
-  restaurants: (parent: CookingStyle): Promise<Restaurant[]> => {
-    const restaurants = restoDB.restaurant.findByCookingStyle(parent.id);
+  restaurants: (
+    parent: CookingStyle,
+    { pagination }: QueryArgs
+  ): Promise<Restaurant[]> => {
+    const restaurants = restoDB.restaurant.findByCookingStyle(
+      parent.id,
+      pagination
+    );
     return restaurants;
   },
 };
