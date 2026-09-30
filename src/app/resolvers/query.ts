@@ -6,72 +6,70 @@ import {
   QueryArgs,
   Restaurant,
 } from "../types";
+import withNotFound from "./errors/notFound";
 
 const resolver = {
   managers: (
     _: undefined,
     { pagination }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<Manager[]> => {
-    const managers = dataSources.restoDB.manager.findAll(pagination);
-    return managers;
-  },
+  ): Promise<Manager[]> => dataSources.restoDB.manager.findAll(pagination),
+
   manager: async (
     _: undefined,
     { id }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<Manager | null> => {
-    const manager = await dataSources.restoDB.manager.findByPk(id);
-    return manager;
-  },
+  ): Promise<Manager | null> =>
+    dataSources.restoDB.manager
+      .findByPk(id)
+      .then(manager => withNotFound(manager, "Manager")),
+
   restaurants: (
     _: undefined,
     { pagination }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<Restaurant[]> => {
-    const restaurants = dataSources.restoDB.restaurant.findAll(pagination);
-    return restaurants;
-  },
+  ): Promise<Restaurant[]> =>
+    dataSources.restoDB.restaurant.findAll(pagination),
+
   restaurant: async (
     _: undefined,
     { id }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<Restaurant | null> => {
-    const restaurant = await dataSources.restoDB.restaurant.findByPk(id);
-    return restaurant;
-  },
+  ): Promise<Restaurant | null> =>
+    dataSources.restoDB.restaurant
+      .findByPk(id)
+      .then(restaurant => withNotFound(restaurant, "Restaurant")),
+
   cities: (
     _: undefined,
     { pagination }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<City[]> => {
-    const cities = dataSources.restoDB.city.findAll(pagination);
-    return cities;
-  },
+  ): Promise<City[]> => dataSources.restoDB.city.findAll(pagination),
+
   city: async (
     _: undefined,
     { id }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<City | null> => {
-    const city = await dataSources.restoDB.city.findByPk(id);
-    return city;
-  },
+  ): Promise<City | null> =>
+    dataSources.restoDB.city
+      .findByPk(id)
+      .then(city => withNotFound(city, "City")),
+
   cookingStyles: (
     _: undefined,
     { pagination }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<CookingStyle[]> => {
-    const cities = dataSources.restoDB.cookingStyle.findAll(pagination);
-    return cities;
-  },
+  ): Promise<CookingStyle[]> =>
+    dataSources.restoDB.cookingStyle.findAll(pagination),
+
   cookingStyle: async (
     _: undefined,
     { id }: QueryArgs,
     { dataSources }: ContextValue,
-  ): Promise<CookingStyle | null> => {
-    const cookingStyle = await dataSources.restoDB.cookingStyle.findByPk(id);
-    return cookingStyle;
-  },
+  ): Promise<CookingStyle | null> =>
+    dataSources.restoDB.cookingStyle
+      .findByPk(id)
+      .then(cookingStyle => withNotFound(cookingStyle, "Cooking Style")),
 };
 
 export default resolver;

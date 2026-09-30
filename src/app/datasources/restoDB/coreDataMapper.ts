@@ -1,4 +1,5 @@
 import { DatabaseClient, DBConfig, Pagination } from "../../types/";
+import DataLoader from "dataloader";
 
 abstract class CoreDatamapper<T> {
   protected abstract tableName: string;
@@ -6,12 +7,23 @@ abstract class CoreDatamapper<T> {
   protected client: DatabaseClient;
   protected defaultLimit = 10;
   protected limitMax = 50;
+  private findByPKLoader: DataLoader<number, T | null, number>;
 
   constructor(options: DBConfig) {
     if (!options.client) {
       throw new Error("client is required");
     }
     this.client = options.client;
+    this.findByPKLoader = new DataLoader(this.batchFindByPK.bind(this));
+  }
+
+  private async batchFindByPK(keys: readonly number[]): Promise<(T | null)[]> {
+    const preparedQuery = {
+      text: `SELECT * FROM "${this.tableName}" WHERE id = ANY($1)`,
+      values: [keys],
+    };
+    const results = await this.client.query(preparedQuery);
+    return keys.map(key => results.rows.find(row => row.id === key) ?? null);
   }
 
   async findAll(pagination: Pagination): Promise<T[]> {
