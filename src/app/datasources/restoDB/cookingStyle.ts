@@ -30,10 +30,10 @@ class CookingStyle extends CoreDatamapper<ICookingStyle> {
         ) c ON TRUE;`,
       values: [keys],
     };
-    const results = await this.client.query(preparedQuery);
+    const results = await this.cacheQuery(preparedQuery);
 
     return keys.map(restaurantId =>
-      results.rows.filter(
+      results.filter(
         cookingStyle => cookingStyle.restaurant_id === restaurantId,
       ),
     );

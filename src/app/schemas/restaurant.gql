@@ -1,4 +1,4 @@
-type Restaurant {
+type Restaurant @cacheControl(maxAge: 30) {
   id: Int!
   name: String!
   description: String!

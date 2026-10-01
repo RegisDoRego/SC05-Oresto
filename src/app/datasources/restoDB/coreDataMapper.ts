@@ -1,5 +1,7 @@
 import { DatabaseClient, DBConfig, Pagination } from "../../types/";
 import DataLoader from "dataloader";
+import { KeyValueCache } from "@apollo/utils.keyvaluecache";
+import { createHash } from "node:crypto";
 
 abstract class CoreDatamapper<T> {
   protected abstract tableName: string;
@@ -8,12 +10,14 @@ abstract class CoreDatamapper<T> {
   protected defaultLimit = 10;
   protected limitMax = 50;
   private findByPKLoader: DataLoader<number, T | null, number>;
+  protected cache: KeyValueCache;
 
   constructor(options: DBConfig) {
     if (!options.client) {
       throw new Error("client is required");
     }
     this.client = options.client;
+    this.cache = options.cache;
     this.findByPKLoader = new DataLoader(this.batchFindByPK.bind(this));
   }
 
@@ -22,8 +26,8 @@ abstract class CoreDatamapper<T> {
       text: `SELECT * FROM "${this.tableName}" WHERE id = ANY($1)`,
       values: [keys],
     };
-    const results = await this.client.query(preparedQuery);
-    return keys.map(key => results.rows.find(row => row.id === key) ?? null);
+    const results = await this.cacheQuery(preparedQuery);
+    return keys.map(key => results.find(row => row.id === key) ?? null);
   }
 
   async findAll(pagination: Pagination): Promise<T[]> {
@@ -35,17 +39,12 @@ abstract class CoreDatamapper<T> {
              LIMIT $1 OFFSET $2`,
       values: [limit, offset],
     };
-    const result = await this.client.query(preparedQuery);
-    return result.rows;
+    const result = await this.cacheQuery(preparedQuery);
+    return result;
   }
 
   async findByPk(id: number): Promise<T | null> {
-    const preparedQuery = {
-      text: `SELECT * FROM "${this.tableName}" WHERE id = $1`,
-      values: [id],
-    };
-    const result = await this.client.query(preparedQuery);
-    return result.rows[0] || null;
+    return this.findByPKLoader.load(id);
   }
 
   async create(data: object): Promise<T | null> {
@@ -108,6 +107,27 @@ abstract class CoreDatamapper<T> {
       orderBy: orderBy || this.defaultOrderBy,
       direction: direction?.toUpperCase() === "DESC" ? "DESC" : "ASC",
     };
+  }
+
+  async cacheQuery(preparedQuery: {
+    text: string;
+    values: unknown[];
+  }): Promise<T[]> {
+    console.log("cacheQuery");
+    const cacheKey = createHash("sha1")
+      .update(JSON.stringify(preparedQuery))
+      .digest("hex");
+    console.log(cacheKey);
+    const cacheValue = await this.cache.get(cacheKey);
+    console.log(cacheValue);
+    if (cacheValue) {
+      console.log("valeur récupérer depuis le cache");
+      return JSON.parse(cacheValue);
+    }
+    const results = await this.client.query(preparedQuery);
+    await this.cache.set(cacheKey, JSON.stringify(results.rows));
+    console.log("valeur ajouté au cache");
+    return results.rows;
   }
 }
 

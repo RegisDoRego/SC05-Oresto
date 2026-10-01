@@ -1,4 +1,4 @@
-type City {
+type City @cacheControl(maxAge: 60) {
   id: Int!
   name: String!
   postal_code: FrenchPostalCode!

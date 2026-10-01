@@ -39,6 +39,18 @@ services:
     command: ["npm", "run", "dev"]
     restart: unless-stopped
 
+  oresto-redis:
+    image: redis:8-alpine
+    container_name: oresto-redis
+    restart: always
+    volumes:
+      - ./redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
   adminer:
     image: adminer:latest
     container_name: adminer

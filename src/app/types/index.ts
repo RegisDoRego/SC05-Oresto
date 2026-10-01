@@ -1,6 +1,7 @@
 import { Pool, QueryResult } from "pg";
 import RestoDB from "../datasources/restoDB";
 import WeatherAPI from "../datasources/weatherAPI";
+import { KeyValueCache } from "@apollo/utils.keyvaluecache";
 
 export interface Manager {
   id: number;
@@ -71,6 +72,7 @@ export interface DatabaseClient {
 
 export interface DBConfig {
   client?: DatabaseClient;
+  cache: KeyValueCache;
 }
 
 export interface WeatherCodes {

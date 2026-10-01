@@ -48,9 +48,9 @@ class Restaurant extends CoreDatamapper<IRestaurant> {
           ) r ON TRUE`,
       values: [managersIds, limit, offset],
     };
-    const results = await this.client.query(preparedQuery);
+    const results = await this.cacheQuery(preparedQuery);
     return managersIds.map(managerId =>
-      results.rows.filter(restaurant => restaurant.managerId === managerId),
+      results.filter(restaurant => restaurant.manager_id === managerId),
     );
   }
 
@@ -76,9 +76,9 @@ class Restaurant extends CoreDatamapper<IRestaurant> {
       `,
       values: [citiesIds, limit, offset],
     };
-    const results = await this.client.query(preparedQuery);
+    const results = await this.cacheQuery(preparedQuery);
     return citiesIds.map(cityId =>
-      results.rows.filter(restaurant => restaurant.city_id === cityId),
+      results.filter(restaurant => restaurant.city_id === cityId),
     );
   }
 
@@ -106,10 +106,9 @@ class Restaurant extends CoreDatamapper<IRestaurant> {
       `,
       values: [cookingStyleIds, limit, offset],
     };
-    const results = await this.client.query(preparedQuery);
-    console.log(results.rows);
+    const results = await this.cacheQuery(preparedQuery);
     return cookingStyleIds.map(key =>
-      results.rows.filter(restaurant => restaurant.cooking_style_id === key),
+      results.filter(restaurant => restaurant.cooking_style_id === key),
     );
   }
 
